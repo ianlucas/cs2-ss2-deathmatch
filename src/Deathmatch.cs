@@ -67,7 +67,7 @@ public partial class Deathmatch(ISwiftlyCore core) : BasePlugin(core)
             return;
         if (value)
         {
-            _botIsVisibleHookGuid = Natives.CCSBot_IsVisible.AddHook(OnBotIsVisible);
+            _botIsVisibleHookGuid = Natives.CCSBot_IsVisible.AddHook(OnIsVisible);
             Core.GameHooks.Entities.TakeDamage.Pre += OnTakeDamagePre;
             Immunity.UpdateAll();
         }
