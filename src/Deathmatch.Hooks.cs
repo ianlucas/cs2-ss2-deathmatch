@@ -8,9 +8,7 @@ namespace Deathmatch;
 public partial class Deathmatch
 {
     // Both legacy bot vision and the behavior tree's decorator_picker_visible go through this.
-    public Natives.CCSBot_IsVisibleDelegate OnBotIsVisible(
-        Func<Natives.CCSBot_IsVisibleDelegate> next
-    )
+    public Natives.CCSBot_IsVisibleDelegate OnIsVisible(Func<Natives.CCSBot_IsVisibleDelegate> next)
     {
         return (thisPtr, player, testFOV, visParts) =>
             Immunity.IsImmunePawn(player) ? (byte)0 : next()(thisPtr, player, testFOV, visParts);
